@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginBox">
+    <h2>Login</h2>
+    <p>Welcome back </p>
+
+    <div id="loginMsg" class="msg"></div>
+
+    <div class="input">
+        <input type="email" id="loginEmail" placeholder="Email">
+    </div>
+
+    <div class="input">
+        <input type="password" id="loginPass" placeholder="Password">
+        <div class="small" onclick="togglePass('loginPass')">Show/Hide</div>
+    </div>
+
+    <button class="btn" onclick="login()">Login</button>
+
+    <div class="toggle">
+        Don’t have an account?
+        <a onclick="showSignup()">Create</a>
+    </div>
+</div>
+
+<!-- SIGNUP -->
+<div id="signupBox" class="hide">
+    <h2>Create Account</h2>
+    <p>It’s free 🚀</p>
+
+    <div id="signupMsg" class="msg"></div>
+
+    <div class="input">
+        <input type="text" id="name" placeholder="Full Name">
+    </div>
+
+    <div class="input">
+        <input type="email" id="email" placeholder="Email">
+    </div>
+
+    <div class="input">
+        <input type="password" id="pass" placeholder="Password">
+        <div class="small" onclick="togglePass('pass')">Show/Hide</div>
+    </div>
+
+    <div class="input">
+        <input type="password" id="cpass" placeholder="Confirm Password">
+    </div>
+
+    <button class="btn" onclick="signup()">Create Account</button>
+
+    <div class="toggle">
+        Already have account?
+        <a onclick="showLogin()">Login</a>
+    </div>
+</div>
+
+</div>
+
+<script>
+function showSignup(){
+    document.getElementById("loginBox").classList.add("hide");
+    document.getElementById("signupBox").classList.remove("hide");
+}
+
+function showLogin(){
+    document.getElementById("signupBox").classList.add("hide");
+    document.getElementById("loginBox").classList.remove("hide");
+}
+
+function togglePass(id){
+    let input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+}
+
+/* SIGNUP */
+function signup(){
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("pass").value;
+    let cpass = document.getElementById("cpass").value;
+    let msg = document.getElementById("signupMsg");
+
+    if(!name || !email || !pass || !cpass){
+        msg.innerText = "All fields are required";
+        msg.style.color = "red";
+        return;
+    }
+
+    if(pass !== cpass){
+        msg.innerText = "Passwords do not match";
+        msg.style.color = "red";
+        return;
+    }
+
+    let user = { name, email, password: pass };
+    localStorage.setItem("user", JSON.stringify(user));
+
+    msg.style.color = "green";
+    msg.innerText = "Account created successfully!";
+
+    setTimeout(()=> showLogin(), 1000);
+}
+
+/* LOGIN */
+function login(){
+    let email = document.getElementById("loginEmail").value;
+    let pass = document.getElementById("loginPass").value;
+    let msg = document.getElementById("loginMsg");
+
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if(!user){
+        msg.style.color = "red";
+        msg.innerText = "No account found. Please create one.";
+        return;
+    }
+
+    if(email === user.email && pass === user.password){
+        msg.style.color = "green";
+        msg.innerText = "Login successful 🎉";
+
+        setTimeout(()=>{
+            alert("Welcome " + user.name + " 👋");
+        },500);
+    } else {
+        msg.style.color = "red";
+        msg.innerText = "Invalid email or password";
+    }
+}
+</script>
+
+</body>
+</html>
